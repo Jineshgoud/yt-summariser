@@ -75,6 +75,7 @@ class Transcript:
     language: str
     is_generated: bool
     snippets: tuple[Snippet, ...]
+    source: str = "youtube-transcript-api"
 
     @property
     def duration_seconds(self) -> float:

@@ -6,11 +6,12 @@ import argparse
 import sys
 
 from . import llm
+from .backends import fetch_transcript
 from .errors import YtsumError
 from .format import format_duration
 from .summarise import summarise_transcript
 from .text import CHUNK_SIZE, word_count
-from .video import extract_video_id, fetch_transcript
+from .video import extract_video_id
 
 EXIT_ORDER = (
     ("1", "Bad URL or video id"),
@@ -74,7 +75,7 @@ def render(summary, transcript) -> str:
     for index, bullet in enumerate(summary.bullets, 1):
         lines.append("%d. %s" % (index, bullet))
     lines.append("")
-    lines.append(
+    stats = (
         "Stats: duration %s | transcript %s chars | chunks %d | model %s | summary %d words"
         % (
             format_duration(summary.stats.duration_seconds),
@@ -84,6 +85,10 @@ def render(summary, transcript) -> str:
             word_count(summary.overview),
         )
     )
+    source = getattr(transcript, "source", "")
+    if source:
+        stats += " | backend %s" % source
+    lines.append(stats)
     return "\n".join(lines)
 
 

@@ -11,11 +11,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
 from . import llm
+from .backends import fetch_transcript
 from .errors import YtsumError
 from .format import format_duration
 from .summarise import summarise_transcript
 from .text import CHUNK_SIZE, word_count
-from .video import extract_video_id, fetch_transcript
+from .video import extract_video_id
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -329,6 +330,9 @@ def render_result(video_id: str, transcript, summary) -> str:
         ("chars", format(summary.stats.chars, ",")),
         ("chunks", str(summary.stats.chunks)),
     ]
+    source = getattr(transcript, "source", "")
+    if source:
+        rows.append(("backend", source))
     cue = "".join(
         '<div><span class="k">%s</span><span class="v">%s</span></div>' % (html.escape(k), html.escape(v))
         for k, v in rows

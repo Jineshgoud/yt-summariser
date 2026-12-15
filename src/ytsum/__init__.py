@@ -14,9 +14,10 @@ from .errors import (
     NoCaptionsError,
     YtsumError,
 )
+from .backends import fetch_transcript
 from .summarise import Summary, extractive_summary, parse_summary, summarise_transcript
 from .text import CHUNK_SIZE, chunk_text, clean_text
-from .video import extract_video_id, fetch_transcript
+from .video import extract_video_id
 
 __version__ = "1.0.0"
 
