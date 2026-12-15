@@ -16,7 +16,7 @@ from .errors import BadInputError, BlockedError, IpBlockedError, NoCaptionsError
 ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 PATH_PREFIX_RE = re.compile(r"^/(?:shorts|embed|live|v)/([A-Za-z0-9_-]{11})(?:[/?#]|$)")
 WATCH_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
-SHORT_HOSTS = {"youtu.be", "www.youtu.be", "youtu.be.com"}
+SHORT_HOSTS = {"youtu.be", "www.youtu.be"}
 
 
 def extract_video_id(value: str) -> str:
